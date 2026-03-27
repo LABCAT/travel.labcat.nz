@@ -1,0 +1,24 @@
+# Cursor Rules (Argo)
+
+Follow these strict patterns when generating code for **Argo**:
+
+## 📁 Monorepo Hierarchy
+- `apps/web`: SvelteKit + Threlte
+- `apps/api`: Hono on Cloudflare Workers
+- `packages/database`: Drizzle + Supabase
+- `packages/shared`: Common types (TS 6)
+
+## 🎨 Styling (Strict)
+- Use **BEM** (Block Element Modifier).
+- **Prefix everything** with `ag-` (classes) and `--ag-` (variables).
+- Style inside `.svelte` tags but use global BEM classes (prefix prevents leakage).
+- NO external UI libraries (Shadcn, etc.) unless explicitly asked.
+
+## 🚀 Performance (100 PS)
+- Always use **Svelte 5 Runes** (`$state`, `$derived`, `$effect`).
+- Implement **deferred 3D loading** using `OffscreenCanvas` or async imports.
+- Prioritize **LCP** with SVG/CSS placeholders.
+
+## 🌿 Flow
+- Always follow `feature/*` and `fix/*` naming.
+- Never commit to `main` directly.

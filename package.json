@@ -1,0 +1,21 @@
+{
+  "name": "argo-monorepo",
+  "version": "1.0.0",
+  "description": "Satellite perspective 3D Travel Portfolio & SaaS Platform",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --filter \"@argo/*\" --parallel dev",
+    "build": "pnpm --filter \"@argo/*\" --recursive build",
+    "lint": "pnpm --filter \"@argo/*\" --recursive lint",
+    "argo:setup": "node setup.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.5.0",
+    "typescript": "^5.7.0"
+  },
+  "packageManager": "pnpm@10.0.0"
+}
